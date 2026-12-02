@@ -242,10 +242,9 @@ def download_tile(
     """Stream an allowlisted LAZ tile to ``destination`` and return its path.
 
     The payload is written to a sidecar ``.part`` file and only moved into place
-    after the byte count matches ``Content-Length`` — or, when the response does
-    not report one, the size published by TNM — and the LAZ signature is
-    present. An early EOF or an HTML error page therefore fails instead of being
-    published as a successful tile.
+    after the LAZ signature is present and the byte count matches a valid
+    ``Content-Length`` or TNM size when available. Without either size, the
+    signature check cannot establish that the payload is complete.
     """
     ensure_allowed_url(url)
     temp_path = destination + TEMP_SUFFIX

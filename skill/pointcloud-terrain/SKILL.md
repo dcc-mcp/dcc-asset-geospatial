@@ -43,8 +43,9 @@ redirect hop — are restricted to the public USGS hosts (`tnmaccess.nationalmap
 
 Individual 3DEP tiles are large, commonly 40-200 MB. `download_pointcloud_terrain` is not
 idempotent: each call writes the tile again. A download only replaces the target file after the
-byte count matches `Content-Length` and the payload starts with the `LASF` signature, so a truncated
-or non-LAZ response fails instead of being published as a tile.
+payload starts with the `LASF` signature and, when available, its byte count matches the response
+`Content-Length` or the TNM size. If neither size is available, truncation cannot be ruled out by
+the size check.
 
 ## Licensing and attribution
 

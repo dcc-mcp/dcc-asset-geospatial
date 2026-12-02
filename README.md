@@ -11,8 +11,9 @@ users may continue to use the MCP endpoint.
 
 ### Install or update the CLI
 
-`dcc-mcp-cli` is the preferred control path for every shell-capable agent. If
-it is missing, ask the user before installing the latest official release:
+`dccmcp` is the preferred control path for shell-capable agents. The
+`dcc-mcp-cli` executable remains a compatibility alias. If `dccmcp` is missing,
+ask the user before installing the latest official release:
 
 Download the installer as a local file, inspect it, and then run it under the
 machine's current script execution policy:
@@ -45,19 +46,14 @@ run under the current Windows execution policy:
 Keep an official build current through the release manifest:
 
 ```bash
-dcc-mcp-cli update check
+dccmcp update check
+dccmcp update
 ```
 
-After reviewing the result and obtaining the user's explicit agreement to
-the update, run:
-
-```bash
-dcc-mcp-cli update apply --yes
-```
-
-`update apply` downloads and stages the latest CLI for the next launch. It
-does not update a running `dcc-mcp-server`; update that server in its own
-environment.
+`update` checks, downloads, and stages the latest CLI for the next eligible
+launch. Help, version, and read-only inspection commands do not apply a staged
+update. This does not update a running `dcc-mcp-server`; update that server in
+its own environment.
 
 Choose one stable `<task-id>` for the task and pass `--require-gateway` and
 `--agent-session-id` to every tool call that needs task statistics. The gateway
@@ -66,20 +62,20 @@ retains the calls for audit and stats; `--agent-session-id` sets
 after the task.
 
 ```bash
-dcc-mcp-cli dcc-types
-dcc-mcp-cli list
-dcc-mcp-cli search --query "<task>" --dcc-type <host>
-dcc-mcp-cli describe <tool-slug>
-dcc-mcp-cli call <tool-slug> --require-gateway --agent-session-id "<task-id>" --json '{"key":"value"}'
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "<task>" --dcc-type <host>
+# Follow the search result next_step before calling a tool.
+dccmcp call <tool-slug> --require-gateway --agent-session-id "<task-id>" --json '{"key":"value"}'
 ```
 
-If the package skill is not active, call
-`dcc-mcp-cli load-skill <skill-name> --dcc-type <host>`. After the task,
-query `dcc-mcp-cli stats --range "<task-window>" --session-id "<task-id>"` and pass only
+Follow the search result `next_step` to load a skill, describe a tool, or call
+it as directed. After the task,
+query `dccmcp stats --range "<task-window>" --session-id "<task-id>"` and pass only
 bounded evidence to the `review_skill_improvement` prompt from
 `dcc-mcp-skills-creator`.
 Choose a supported `--range` covering the full task start-to-review window;
-see `dcc-mcp-cli stats --help`.
+see `dccmcp stats --help`.
 
 
 DCC-neutral providers for downloading city-scale geospatial data for Houdini, Blender, Unreal,
