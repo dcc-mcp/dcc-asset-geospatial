@@ -27,12 +27,12 @@ and returns a validated `AssetDescriptor` carrying the source URL, license, and 
 
 ## Coverage and limits
 
-USGS 3DEP coverage is the contiguous United States, Alaska, Hawaii, and US territories. Bounding
-boxes elsewhere return an empty candidate list; this is a coverage limit, not a query error.
+USGS 3DEP coverage is the contiguous United States, Alaska, Hawaii, and US territories. Candidate
+availability depends on the upstream TNM response; an empty list does not establish the reason.
 
-Queries are capped at 0.04 square degrees and return at most 25 candidates, so a bbox always
-produces a bounded, deterministic list rather than an unbounded crawl. For larger areas, call the
-skill once per tile.
+Queries are capped at 0.04 square degrees, scan at most 500 upstream items, and return at most 25
+LAZ candidates. Scanned candidates are sorted by title and source ID; upstream changes or the scan
+limit can change results for the same bounds. For larger areas, call the skill once per tile.
 
 No API key is required. Both tools work keyless against the public TNM API.
 

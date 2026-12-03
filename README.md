@@ -111,9 +111,10 @@ OpenStreetMap, and regional follow-up providers.
 ### Point cloud coverage
 
 `pointcloud-terrain` uses the USGS 3D Elevation Program, which is keyless and covers the contiguous
-United States, Alaska, Hawaii, and US territories. Bounding boxes outside that coverage return an
-empty candidate list. Each query is capped at 0.04 square degrees and at most 25 candidates, and
-results are ordered by tile title and source id so the same bounds always return the same list.
+United States, Alaska, Hawaii, and US territories. Candidate availability depends on the upstream
+TNM response. Each query is capped at 0.04 square degrees, scans at most 500 upstream items, and
+returns at most 25 LAZ candidates. Candidates from the scanned items are ordered by tile title and
+source id; upstream changes or a scan limit can change the returned list for the same bounds.
 
 USGS data is public domain unless otherwise noted, and USGS asks for credit. Every returned
 `AssetDescriptor` carries `USGS-PD` and a USGS 3DEP attribution string.
